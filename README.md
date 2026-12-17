@@ -186,6 +186,17 @@ npm test -- test_Service_File_Name
 npm test -- sweeps.service.spec.ts
 ```
 
+### Shared interval runner and poller isolation
+
+`SchedulerService` and `PaymentMonitorService` no longer each maintain their own
+`setInterval`/`clearInterval` lifecycle: both delegate to the shared
+`IntervalJobRunner` in `src/common/utils/interval-job-runner.ts`, which provides
+the overlap guard and jitter in one place. `PaymentMonitorService.pollAllAccounts()`
+is covered by a mixed-batch failure-isolation test proving that when one account's
+Horizon call throws, the successful accounts are still processed, the failure is
+logged and counted on `/metrics` (not swallowed), and no DB write occurs for the
+failed account.
+
 ### Coverage
 
 Run the full coverage report (enforces 80% minimum threshold):
