@@ -267,6 +267,7 @@ SWEEP_CONTROLLER_CONTRACT_ID=CXXXX...    # SweepController that authorizes sweep
 
 # Security
 JWT_SECRET=your-secret-key
+JWT_SECRET_PREVIOUS=  # optional: old secret accepted during a rotation window
 CLAIM_TOKEN_EXPIRY=2592000  # 30 days
 
 # Application
@@ -283,6 +284,13 @@ RECLAMATION_CHECK_INTERVAL_MS=60000   # terminal-account cleanup interval (ms)
 > the controller they were created under and keep sweeping through it. A sweep
 > submitted for an account against a controller it is not bound to is rejected
 > on-chain; the SDK surfaces that as HTTP `502 SWEEP_CONTRACT_FAILED`.
+
+> **Rotating `JWT_SECRET`.** Outstanding claim tokens can stay valid for up to
+> `CLAIM_TOKEN_EXPIRY` (default 30 days). To rotate without invalidating them,
+> set `JWT_SECRET` to the new value and `JWT_SECRET_PREVIOUS` to the old one,
+> keep both configured for at least `CLAIM_TOKEN_EXPIRY`, then unset
+> `JWT_SECRET_PREVIOUS`. See the
+> [JWT Secret Rotation Runbook](./docs/jwt-secret-rotation-runbook.md).
 
 ## API Documentation
 
@@ -421,6 +429,7 @@ See [Deployment Guide](./docs/deployment.md) for production setup.
 - [API Reference](./docs/api-reference.md)
 - [Database Schema](./docs/database-schema.md)
 - [Webhook Events](./docs/webhook-events.md)
+- [JWT Secret Rotation Runbook](./docs/jwt-secret-rotation-runbook.md)
 - [Deployment Guide](./docs/deployment.md)
 
 Visit http://localhost:3000/api/docs for API documentation.
